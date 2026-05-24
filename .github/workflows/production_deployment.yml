@@ -21,7 +21,7 @@ on:
 jobs:
   build_test_publish_job:
     name: Build, test, publish job
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     env:
       RUNTIME: win-x64
       PUBLISH_DIR: src/Api/bin/publish
