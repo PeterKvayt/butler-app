@@ -48,13 +48,13 @@ jobs:
         run: |
           dotnet test \
             --no-restore \
-            -verbosity normal
+            -verbosity minimal
       - name: Dotnet publish
         run: |
           dotnet publish src/Api/Api.csproj \
             --output ${{ env.PUBLISH_DIR }} \
             --configuration Release \
-            -verbosity normal \
+            -verbosity minimal \
             --no-restore \
             --runtime ${{ env.RUNTIME }} \
             --property:DebugType=None \
