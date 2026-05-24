@@ -28,35 +28,29 @@ jobs:
     steps:
       - name: Pull the repo
         uses: actions/checkout@v5
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.102
           # cache: true
-
       - name: Dotnet info
         run: dotnet --info
-
       - name: Dotnet restore
         run: |
           dotnet restore \
             --runtime ${{ env.RUNTIME }}
-
       - name: Dotnet build
         run: |
           dotnet build \
             --no-restore \
             --configuration Release \
             --runtime ${{ env.RUNTIME }}
-
       - name: Dotnet test
         run: |
           dotnet test \
             --no-build \
             --configuration Release \
             --verbosity normal
-
       - name: Dotnet publish
         run: |
           dotnet publish src/Api/Api.csproj \
@@ -67,7 +61,6 @@ jobs:
             --runtime ${{ env.RUNTIME }} \
             --property:DebugType=None \
             --property:DebugSymbols=false
-
       - name: Upload published artifacts
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -89,7 +82,6 @@ jobs:
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.DEPLOY_DIR }}
-      
       - name: Transform appsettings
         uses: tnikFi/json-file-transform@v3
         with:
@@ -99,7 +91,6 @@ jobs:
             Telegram.WebhookSecret=${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
             Yandex.Disk.AccessToken=${{ secrets.YANDEX_DISK_ACCESS_TOKEN }}
             App.BaseUrl=https://${{ vars.SERVER_DOMAIN_NAME }}
-
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
