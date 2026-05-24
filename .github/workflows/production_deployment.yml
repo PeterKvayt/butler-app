@@ -50,7 +50,7 @@ jobs:
           dotnet test \
             --no-restore \
             # --no-build \
-            --verbosity normal
+            -verbosity normal
       - name: Dotnet publish
         run: |
           dotnet publish src/Api/Api.csproj \
