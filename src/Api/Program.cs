@@ -5,7 +5,7 @@ var builder = WebApplication
     .CreateBuilder(args)
     .ConfigureApp();
 
-var app = builder
+var app = sbuilder
     .Build()
     .ConfigurePipeline();
 
