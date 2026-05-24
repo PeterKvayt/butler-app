@@ -39,7 +39,7 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
     {
         FillChatArg(message);
 
-        if ("ok".Equals(message.Text, StringComparison.OrdinalIgnoreCase))
+        if ("ok".Equals(message.Text, StringComparison.InvariantCultureIgnoreCase))
         {
             _argsFilledIn = true;
             return;
