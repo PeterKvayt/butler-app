@@ -1,5 +1,4 @@
 ﻿using Api.Features.Telegram.Features.Command.Commands.Cancel;
-using Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Models;
 using Api.Features.Telegram.Features.Command.Commands.NeedLove;
 using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices;
 using Api.Features.Telegram.Features.Command.Extensions;
@@ -10,7 +9,6 @@ using Api.Features.Telegram.Features.Command.Services.CommandArgument;
 using Api.Features.Telegram.Features.Command.Services.CurrentCommand;
 using Api.Features.Telegram.Features.Commands.Constants;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.ML;
 
 namespace Api.Features.Telegram.Features.Command;
 
@@ -21,7 +19,7 @@ internal static class Composition
         builder.Services
             .AddCommand<CancelTelegramCommand, CancelTelegramCommandArgsBuilder>(CommandNames.Cancel)
             .AddCommand<NeedLoveTelegramCommand, NeedLoveTelegramCommandArgsBuilder>(CommandNames.NeedLove)
-            .AddCommand<SnapshotUtilityServicesTelegramCommand, SnapshotUtilityServicesTelegramCommandArgsBuilder, SnapshotUtilityServicesTelegramCommandArgsDestroyer>(CommandNames.SnapshotUtilityServices)
+            .AddSnapshotUtilityServicesTelegramCommand()
             ;
         
         builder.Services
@@ -33,10 +31,6 @@ internal static class Composition
             .AddCommandInfoProvider();
 
         builder.Services.TryAddSingleton(TimeProvider.System);
-
-        var mlModelPath = Path.Combine(Environment.CurrentDirectory, "Features", "Telegram", "Features", "Command", "Commands", "ClassifyImage", "image-classifier-model--2026-04-21T11-51-08.onnx.zip");
-        builder.Services
-            .AddPredictionEnginePool<ImageData, ImagePrediction>().FromFile(mlModelPath);
 
         return builder;
     }

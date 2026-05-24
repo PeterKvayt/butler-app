@@ -1,11 +1,10 @@
 ﻿using Api.Features.Telegram.Features.Command.Abstractions;
-using Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Enums;
-using Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Models;
 using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Arguments;
 using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Extensions;
+using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Services.ImageClassification;
+using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Services.ImageClassification.Enums;
 using Api.Features.Telegram.Features.Command.Services.CommandArgument;
 using Api.Infrastructure.FileSystem.Abstractions;
-using Microsoft.Extensions.ML;
 using Telegram.Bot;
 using Telegram.Bot.Types;
 
@@ -13,7 +12,7 @@ namespace Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityService
 
 internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITelegramCommandArgsBuilder
 {
-    private readonly PredictionEnginePool<ImageData, ImagePrediction> _predictionEngine;
+    private readonly IImageClassificationService _imageClassificationService;
     private readonly ITelegramBotClient _telegramBotClient;
     private readonly IWebHostEnvironment _webHostEnvironment;
     private readonly ICommandArgumentService _commandArgumentService;
@@ -23,13 +22,13 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
     private bool _argsFilledIn = false;
 
     public SnapshotUtilityServicesTelegramCommandArgsBuilder(
-        PredictionEnginePool<ImageData, ImagePrediction> predictionEngine,
+        IImageClassificationService imageClassificationService,
         ITelegramBotClient telegramBotClient,
         IWebHostEnvironment webHostEnvironment,
         ICommandArgumentService commandArgumentService,
         IFileBufferService fileSBufferService)
     {
-        _predictionEngine = predictionEngine;
+        _imageClassificationService = imageClassificationService;
         _telegramBotClient = telegramBotClient;
         _webHostEnvironment = webHostEnvironment;
         _commandArgumentService = commandArgumentService;
@@ -54,10 +53,10 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
         }
 
         var filePath = await GetBufferFilePathAsync(fileId);
-        var prediction = Predict(filePath);
-        var category = GetCategory(prediction);
+        var absoluteFilePath = Path.Combine(_webHostEnvironment.ContentRootPath, "tg", "files", filePath);
+        var classificationResult = _imageClassificationService.Classify(absoluteFilePath);
 
-        switch (category)
+        switch (classificationResult.Category)
         {
             case ImageCategory.HotWaterCounter:
                 await UpsertFile<HotWaterCounterImageCommandArg>(filePath);
@@ -76,11 +75,10 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
                 break;
             default:
                 await _fileBufferService.DeleteFileAsync(filePath);
-                throw new NotSupportedException($"{category} is not supported");
+                throw new NotSupportedException($"{classificationResult.Category} is not supported");
         }
 
-        var accuracy = Math.Round(prediction.Score.OrderDescending().First() * 100, 2);
-        await _telegramBotClient.SendPhoto(message.Chat.Id, message.GetRequiredFileId(), $"{category}: {accuracy}%");
+        await _telegramBotClient.SendPhoto(message.Chat.Id, message.GetRequiredFileId(), $"{classificationResult.Category}: {classificationResult.Accuracy}%");
     }
 
     public Task RequestNextAgrumentAsync()
@@ -121,35 +119,6 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
         await _fileBufferService.SaveFileAsync(fileStream, relativeFilePath);
 
         return relativeFilePath;
-    }
-
-    private ImagePrediction Predict(string filePath)
-    {
-        var data = new ImageData
-        {
-            ImagePath = Path.Combine(_webHostEnvironment.ContentRootPath, "tg", "files", filePath)
-        };
-
-        var prediction = _predictionEngine.Predict(data);
-
-        return prediction;
-    }
-
-    private ImageCategory GetCategory(ImagePrediction prediction)
-    {
-        if (!int.TryParse(prediction.PredictedLabelValue, out var intCategory))
-        {
-            throw new InvalidOperationException($"Unable to parse PredictedLabelValue: {prediction.PredictedLabelValue}");
-        }
-
-        var category = (ImageCategory)intCategory;
-
-        if (!Enum.IsDefined(category))
-        {
-            throw new InvalidOperationException($"Unable to parse PredictedLabelValue: {prediction.PredictedLabelValue}");
-        }
-
-        return category;
     }
 
     private async ValueTask UpsertFile<T>(T newArg) where T : IPathCommandArg
