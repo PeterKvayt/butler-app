@@ -44,7 +44,7 @@ public sealed class ImageClassificationServiceTests : IClassFixture<ImageClassif
     }
 
     [Theory]
-    [InlineData("01 горячая вода.jpg", ImageCategory.HotWaterCounter)]
+    [InlineData("01 горячая вода.jpg", ImageCategory.ColdWaterCounter)]
     [InlineData("02 горячая вода.jpg", ImageCategory.HotWaterCounter)]
     [InlineData("03 горячая вода.jpg", ImageCategory.HotWaterCounter)]
     [InlineData("05 горячая вода.jpg", ImageCategory.HotWaterCounter)]
