@@ -4,4 +4,5 @@
     <File Path="Readme.md" />
   </Folder>
   <Project Path="src/Api/Api.csproj" Id="2f5ae281-3a4f-44b8-98ce-1926777012e2" />
+  <Project Path="tests/Api.Tests.Unit/Api.Tests.Unit.csproj" Id="cb62870b-97ce-430e-af5c-2ac0ff0b6836" />
 </Solution>

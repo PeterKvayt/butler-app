@@ -8,13 +8,8 @@ namespace Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityService
 
 internal static class Composition
 {
-    internal static IServiceCollection AddSnapshotUtilityServicesTelegramCommand(this IServiceCollection services)
-    {
-        services
-            .AddCommand<SnapshotUtilityServicesTelegramCommand, SnapshotUtilityServicesTelegramCommandArgsBuilder, SnapshotUtilityServicesTelegramCommandArgsDestroyer>(CommandNames.SnapshotUtilityServices);
-
-        var mlModelPath = Path.Combine(
-            Environment.CurrentDirectory, 
+    internal static string MlModelPath = Path.Combine(
+            Environment.CurrentDirectory,
             "Features", 
             "Telegram", 
             "Features", 
@@ -25,7 +20,13 @@ internal static class Composition
             "ImageClassification",
             "image-classifier-model--2026-04-21T11-51-08.onnx.zip"
         );
-        services.AddPredictionEnginePool<ImageData, ImagePrediction>().FromFile(mlModelPath);
+
+    internal static IServiceCollection AddSnapshotUtilityServicesTelegramCommand(this IServiceCollection services)
+    {
+        services
+            .AddCommand<SnapshotUtilityServicesTelegramCommand, SnapshotUtilityServicesTelegramCommandArgsBuilder, SnapshotUtilityServicesTelegramCommandArgsDestroyer>(CommandNames.SnapshotUtilityServices);
+
+        services.AddPredictionEnginePool<ImageData, ImagePrediction>().FromFile(MlModelPath);
 
         services.AddScoped<IImageClassificationService, ImageClassificationService>();
 

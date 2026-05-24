@@ -1,6 +1,6 @@
 ﻿namespace Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Services.ImageClassification.Enums;
 
-internal enum ImageCategory
+public enum ImageCategory
 {
     HotWaterCounter = 1,
     ColdWaterCounter = 2,
