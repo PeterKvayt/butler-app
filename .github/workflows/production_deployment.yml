@@ -57,7 +57,7 @@ jobs:
             --output ${{ env.PUBLISH_DIR }} \
             --configuration Release \
             # -verbosity normal \
-            --no-restore \
+            # --no-restore \
             # --no-build \
             --runtime ${{ env.RUNTIME }} \
             --property:DebugType=None \
