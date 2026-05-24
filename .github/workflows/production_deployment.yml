@@ -39,12 +39,12 @@ jobs:
         run: |
           dotnet restore \
             --runtime ${{ env.RUNTIME }}
-      - name: Dotnet build
-        run: |
-          dotnet build \
-            --no-restore \
-            --configuration Release \
-            --runtime ${{ env.RUNTIME }}
+      # - name: Dotnet build
+      #   run: |
+      #     dotnet build \
+      #       --no-restore \
+      #       --configuration Release \
+      #       --runtime ${{ env.RUNTIME }}
       - name: Dotnet test
         run: |
           dotnet test \
