@@ -41,25 +41,25 @@ jobs:
             --runtime ${{ env.RUNTIME }}
       - name: Dotnet build
         run: |
-          dotnet build \
-            --no-restore \
-            --configuration Release \
+          dotnet build `
+            --no-restore `
+            --configuration Release `
             --runtime ${{ env.RUNTIME }}
       - name: Dotnet test
         run: |
-          dotnet test \
-            --no-build \
-            --configuration Release \
+          dotnet test `
+            --no-build `
+            --configuration Release `
             --verbosity normal
       - name: Dotnet publish
         run: |
-          dotnet publish src/Api/Api.csproj \
-            --output ${{ env.PUBLISH_DIR }} \
-            --configuration Release \
-            --verbosity normal \
-            --no-build \
-            --runtime ${{ env.RUNTIME }} \
-            --property:DebugType=None \
+          dotnet publish src/Api/Api.csproj `
+            --output ${{ env.PUBLISH_DIR }} `
+            --configuration Release `
+            --verbosity normal `
+            --no-build `
+            --runtime ${{ env.RUNTIME }} `
+            --property:DebugType=None `
             --property:DebugSymbols=false
       - name: Upload published artifacts
         if: github.event_name == 'push'
