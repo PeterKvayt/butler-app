@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>124fe682-ad22-4aee-8c4d-ce33e8d390c4</UserSecretsId>
+	<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,9 +22,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Features\Telegram\Features\Command\Commands\ClassifyImage\image-classifier-model--2026-04-21T11-51-08.onnx.zip">
+    <None Update="Features\Telegram\Features\Command\Commands\SnapshotUtilityServices\Services\ImageClassification\image-classifier-model--2026-04-21T11-51-08.onnx.zip">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="Api.Tests.Unit"/>
+	</ItemGroup>
+	
 </Project>

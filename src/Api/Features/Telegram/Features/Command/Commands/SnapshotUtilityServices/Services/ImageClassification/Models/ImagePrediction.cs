@@ -1,6 +1,6 @@
 ﻿using Microsoft.ML.Data;
 
-namespace Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Models;
+namespace Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Services.ImageClassification.Models;
 
 public class ImagePrediction : ImageData
 {

@@ -1,4 +1,4 @@
-﻿namespace Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Enums;
+﻿namespace Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices.Services.ImageClassification.Enums;
 
 public enum ImageCategory
 {
