@@ -37,7 +37,7 @@ jobs:
         run: dotnet --info
       - name: Dotnet restore
         run: |
-          dotnet restore
+          dotnet restore \
             --runtime ${{ env.RUNTIME }}
       # - name: Dotnet build
       #   run: |
