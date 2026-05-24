@@ -107,13 +107,9 @@ internal sealed class SnapshotUtilityServicesTelegramCommandArgsBuilder : ITeleg
     {
         var chatArg = _commandArgumentService.GetRequired<ChatTelegramCommandArg>();
 
-        var fileInfo = await _telegramBotClient.GetFile(fileId);
+        var fileInfo = await _telegramBotClient.GetRequiredFileInfoAsync(fileId);
 
-        using var fileStream = new MemoryStream();
-        var filePath = fileInfo.FilePath
-            ?? throw new InvalidOperationException($"File path is null for fileId {fileId} in chat {chatArg.Id}");
-        await _telegramBotClient.DownloadFile(filePath, fileStream);
-        fileStream.Seek(0, SeekOrigin.Begin);
+        using var fileStream = await _telegramBotClient.DownloadFileAsync(fileInfo);
 
         var relativeFilePath = $"{chatArg.Id}/{fileInfo.FileUniqueId}{Path.GetExtension(fileInfo.FilePath)}";
         await _fileBufferService.SaveFileAsync(fileStream, relativeFilePath);
