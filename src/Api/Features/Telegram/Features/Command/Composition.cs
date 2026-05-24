@@ -1,5 +1,4 @@
 ﻿using Api.Features.Telegram.Features.Command.Commands.Cancel;
-using Api.Features.Telegram.Features.Command.Commands.ClassifyImage;
 using Api.Features.Telegram.Features.Command.Commands.ClassifyImage.Models;
 using Api.Features.Telegram.Features.Command.Commands.NeedLove;
 using Api.Features.Telegram.Features.Command.Commands.SnapshotUtilityServices;
@@ -37,7 +36,6 @@ internal static class Composition
 
         var mlModelPath = Path.Combine(Environment.CurrentDirectory, "Features", "Telegram", "Features", "Command", "Commands", "ClassifyImage", "image-classifier-model--2026-04-21T11-51-08.onnx.zip");
         builder.Services
-            .AddCommand<ClassifyImageTelegramCommand, ClassifyImageTelegramCommandArgsBuilder, ClassifyImageTelegramCommandArgsDestroyer>(CommandNames.ClassifyImage)
             .AddPredictionEnginePool<ImageData, ImagePrediction>().FromFile(mlModelPath);
 
         return builder;
