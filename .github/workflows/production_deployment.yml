@@ -43,12 +43,11 @@ jobs:
         run: |
           dotnet build \
             --no-restore \
-            --configuration Release \
-            --runtime ${{ env.RUNTIME }}
+            --configuration Release
       - name: Dotnet test
         run: |
           dotnet test \
-            --no-restore \
+            --no-build \
             -verbosity normal
       - name: Dotnet publish
         run: |
@@ -56,7 +55,7 @@ jobs:
             --output ${{ env.PUBLISH_DIR }} \
             --configuration Release \
             -verbosity normal \
-            --no-restore \
+            --no-build \
             --runtime ${{ env.RUNTIME }} \
             --property:DebugType=None \
             --property:DebugSymbols=false
