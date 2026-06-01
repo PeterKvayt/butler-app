@@ -28,11 +28,4 @@ internal static class Composition
 
         return app;
     }
-
-    internal static async Task<WebApplication> SetupTelegramAsync(this WebApplication app)
-    {
-        await app.SetupTelegramInfrastructureAsync();
-
-        return app;
-    }
 }

@@ -28,7 +28,7 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<InternalsVisibleTo Include="Api.Tests.Unit"/>
+		<InternalsVisibleTo Include="Api.Tests.Unit" />
 	</ItemGroup>
 	
 </Project>
