@@ -14,7 +14,8 @@ internal static class Statup
     {
         builder
             .AddLogging()
-            .AddTelegram()
+			.AddPing()
+			.AddTelegram()
             .AddCache()
             .AddLFileSystem();
 

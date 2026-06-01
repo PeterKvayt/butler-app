@@ -1,22 +1,31 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace Api.Features.Ping;
 
-internal static class Endpoint
+internal sealed class Endpoint
 {
-    internal static IEndpointRouteBuilder AddPingEndpoint(this IEndpointRouteBuilder builder)
+	private readonly ILogger<Endpoint> _logger;
+
+	public const string Segment = "/ping";
+
+	public Endpoint(ILogger<Endpoint> logger)
+	{
+		_logger = logger;
+	}
+
+	public IResult Handle()
     {
-        builder.MapGet("/ping", Handle);
-        
-        return builder;
-    }
-
-    private static IResult Handle([FromServices] ILogger<Program> logger)
-    {
-        logger.LogInformation("Ping triggered");
-
-
+		_logger.LogPing();
 
         return Results.Ok("Pong");
     }
+}
+
+internal static partial class EndpointLoggerExtensions
+{
+	[LoggerMessage(
+		EventId = 3,
+		EventName = "PingTriggered",
+		Level = LogLevel.Information,
+		Message = "Ping triggered"
+	)]
+	public static partial void LogPing(this ILogger<Endpoint> logger);
 }
