@@ -1,4 +1,3 @@
-using Api.Features.Telegram;
 using Api.Infrastructure;
 
 var builder = WebApplication
@@ -8,7 +7,5 @@ var builder = WebApplication
 var app = builder
     .Build()
     .ConfigurePipeline();
-
-await app.SetupTelegramAsync();
 
 await app.RunAsync();

@@ -28,7 +28,6 @@ internal static class Statup
             .AddHttpContextAccessor()
             .AddSingleton(new JsonSerializerOptions(JsonSerializerDefaults.Web));
 
-
         return builder;
     }
 
