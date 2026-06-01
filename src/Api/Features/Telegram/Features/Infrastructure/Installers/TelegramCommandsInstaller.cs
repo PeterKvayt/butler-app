@@ -28,7 +28,7 @@ internal sealed class TelegramCommandsInstaller : IHostedService
 		
 		foreach (var botCommand in botCommands)
 		{
-			_logger.LogInformation("Telegram bot command {CommandName} has been registered", botCommand.Command);
+			_logger.LogCommandRegistered(botCommand.Command);
 		}
 	}
 
@@ -36,4 +36,15 @@ internal sealed class TelegramCommandsInstaller : IHostedService
 	{
 		return Task.CompletedTask;
 	}
+}
+
+internal static partial class TelegramCommandsInstallerLoggerExtensions
+{
+	[LoggerMessage(
+		EventId = 1,
+		EventName = "TelegramCommandRegistered",
+		Level = LogLevel.Information, 
+		Message = "Telegram bot command {CommandName} has been registered"
+	)]
+	public static partial void LogCommandRegistered(this ILogger<TelegramCommandsInstaller> logger, string commandName);
 }

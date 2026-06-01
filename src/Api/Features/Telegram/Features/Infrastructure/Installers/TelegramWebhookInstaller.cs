@@ -35,11 +35,22 @@ internal sealed class TelegramWebhookInstaller : IHostedService
 			secretToken: _telegramOptions.WebhookSecret
 		);
 
-		_logger.LogInformation("Telegram webhook configured on {Url}", webhookUrl);
+		_logger.LogTelegramWebhookConfigured(webhookUrl);
 	}
 
 	public Task StopAsync(CancellationToken cancellationToken)
 	{
 		return Task.CompletedTask;
 	}
+}
+
+internal static partial class TelegramWebhookInstallerLoggerExtensions 
+{
+	[LoggerMessage(
+		EventId = 2,
+		EventName = "TelegramWebhookConfigured",
+		Level = LogLevel.Information,
+		Message = "Telegram webhook configured on {Url}"
+	)]
+	public static partial void LogTelegramWebhookConfigured(this ILogger<TelegramWebhookInstaller> logger, string url);
 }
